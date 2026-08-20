@@ -2,6 +2,12 @@
 
 View layer for Hanami
 
+## Unreleased
+
+### Fixed
+
+- Ensure `Hanami::View::ERB::Engine` is still used for `.html.erb` templates with Tilt 2.9. (@timriley in #284)
+
 ## v2.3.1 - 2025-11-22
 
 ### Fixed
