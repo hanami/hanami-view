@@ -11,11 +11,15 @@ and this project adheres to [Break Versioning](https://www.taoensso.com/break-ve
 
 ### Changed
 
+- When Active Support is loaded, `String#html_safe` now uses Active Support's implementation in all apps, including Hanami apps where Active Support is only an indirect dependency of another gem. In these apps, helpers and rendered output now return a mutable `ActiveSupport::SafeBuffer` rather than a frozen `Hanami::View::HTML::SafeString`. A `SafeBuffer` escapes unsafe strings appended to it. Previously, Hanami View's `html_safe` took precedence. (@timriley in #294)
+
 ### Deprecated
 
 ### Removed
 
 ### Fixed
+
+- Hanami View now works inside Rails apps. Previously its `String#html_safe` replaced Active Support's, which broke Rails and Rails-targeted gems. Hanami View also no longer causes "method redefined" warnings for `Object#html_safe?` and `Numeric#html_safe?` when used with Active Support. (@timriley in #294)
 
 ### Security
 
