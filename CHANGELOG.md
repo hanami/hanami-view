@@ -8,6 +8,10 @@ View layer for Hanami
 
 - Ensure `Hanami::View::ERB::Engine` is still used for `.html.erb` templates with Tilt 2.9. (@timriley in #284)
 
+### Security
+
+- Percent-encode quotes, backticks, angle brackets and spaces in the result of `sanitize_url`. Previously a decoded `'` was returned as-is in an HTML-safe string, breaking out of single-quoted attributes. (@parndt in GHSA-4g74-pv6p-g8hw)
+
 ## v2.3.1 - 2025-11-22
 
 ### Fixed
