@@ -2,7 +2,23 @@
 
 View layer for Hanami
 
-## Unreleased
+## [Unreleased]
+
+### Added
+
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+[Unreleased]: https://github.com/hanami/hanami-view/compare/v2.3.2...HEAD
+
+## [2.3.2] - 2026-12-02
 
 ### Fixed
 
@@ -11,6 +27,8 @@ View layer for Hanami
 ### Security
 
 - Percent-encode quotes, backticks, angle brackets and spaces in the result of `sanitize_url`. Previously a decoded `'` was returned as-is in an HTML-safe string, breaking out of single-quoted attributes. (@parndt in GHSA-4g74-pv6p-g8hw)
+
+[2.3.2]: https://github.com/hanami/hanami-view/compare/v2.3.1...v2.3.2
 
 ## v2.3.1 - 2025-11-22
 
