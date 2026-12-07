@@ -433,6 +433,69 @@ RSpec.describe Hanami::View::Helpers::TagHelper do
       end
     end
 
+    describe "unsafe URLs" do
+      [
+        "javascript:alert(1)",
+        "JavaScript:alert(1)",
+        "JAVASCRIPT:alert(1)",
+        " javascript:alert(1)",
+        "\u0000javascript:alert(1)",
+        "\u001Fjavascript:alert(1)",
+        "javascript:alert(1) ",
+        "java\tscript:alert(1)",
+        "java\nscript:alert(1)",
+        "java\rscript:alert(1)",
+        "data:text/html,<script>alert(1)</script>",
+        "DATA:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=="
+      ].each do |url|
+        it "leaves out the href for #{url.inspect}" do
+          expect(link_to("Click", url)).to eq %(<a>Click</a>)
+        end
+      end
+
+      it "leaves out the href when the URL is given with a block" do
+        expect(link_to("javascript:alert(1)") { "Click" }).to eq %(<a>Click</a>)
+      end
+
+      it "keeps other attributes" do
+        expect(link_to("Click", "javascript:alert(1)", class: "button"))
+          .to eq %(<a class="button">Click</a>)
+      end
+
+      it "keeps the href for HTML safe URLs" do
+        expect(link_to("Click", "javascript:alert(1)".html_safe))
+          .to eq %(<a href="javascript:alert(1)">Click</a>)
+      end
+    end
+
+    describe "safe URLs" do
+      [
+        "/books",
+        "books/1",
+        "#top",
+        "?page=2",
+        "//example.com/books",
+        "",
+        "https://example.com",
+        "mailto:person@example.com",
+        "tel:+15555550100",
+        "sms:+15555550100",
+        "myapp://open",
+        "javascript%3Aalert(1)",
+        "/javascript:alert(1)",
+        "books?next=javascript:alert(1)"
+      ].each do |url|
+        it "keeps the href for #{url.inspect}" do
+          expect(link_to("Click", url)).to eq %(<a href="#{url}">Click</a>)
+        end
+      end
+
+      it "keeps the href for non-string URLs" do
+        expect(link_to("Click", URI("https://example.com")))
+          .to eq %(<a href="https://example.com">Click</a>)
+      end
+    end
+
     describe "argument handling" do
       it "raises an exception link with content and html content" do
         expect {

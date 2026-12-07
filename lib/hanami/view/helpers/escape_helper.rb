@@ -145,6 +145,33 @@ module Hanami
         PERMITTED_URL_SCHEMES = %w[http https mailto].freeze
         private_constant :PERMITTED_URL_SCHEMES
 
+        # Returns true if the given URL uses a scheme that can run script when used in a link
+        # (`javascript:` or `data:`).
+        #
+        # Finds the scheme the way a browser does: ASCII tabs and newlines are removed from anywhere
+        # in the URL, leading and trailing C0 control characters and spaces are removed, and the
+        # scheme is case-insensitive.
+        #
+        # @param url [#to_s] the URL
+        #
+        # @return [Boolean]
+        #
+        # @api private
+        def unsafe_link_url?(url)
+          scheme = url.to_s.gsub(URL_IGNORED_CHARS, "")[URL_SCHEME, 1]
+
+          !scheme.nil? && UNSAFE_LINK_URL_SCHEMES.include?(scheme.downcase)
+        end
+
+        URL_IGNORED_CHARS = /[\t\n\r]|\A[\x00-\x20]+|[\x00-\x20]+\z/
+        private_constant :URL_IGNORED_CHARS
+
+        URL_SCHEME = /\A([a-z][a-z0-9+\-.]*):/i
+        private_constant :URL_SCHEME
+
+        UNSAFE_LINK_URL_SCHEMES = %w[javascript data].freeze
+        private_constant :UNSAFE_LINK_URL_SCHEMES
+
         # Returns an escaped name from the given string, intended for use as an XML tag or attribute
         # name.
         #
