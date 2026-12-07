@@ -55,6 +55,35 @@ RSpec.describe Hanami::View::Helpers::EscapeHelper do
     end
   end
 
+  describe "#unsafe_link_url?" do
+    def unsafe_link_url?(...)
+      described_class.unsafe_link_url?(...)
+    end
+
+    it "returns true for javascript: and data: URLs" do
+      expect(unsafe_link_url?("javascript:alert(1)")).to be true
+      expect(unsafe_link_url?("data:text/html,<script>alert(1)</script>")).to be true
+    end
+
+    it "finds the scheme the way a browser does" do
+      expect(unsafe_link_url?("JavaScript:alert(1)")).to be true
+      expect(unsafe_link_url?(" \u0000javascript:alert(1)")).to be true
+      expect(unsafe_link_url?("java\tscr\nipt\r:alert(1)")).to be true
+    end
+
+    it "returns false for other URLs" do
+      expect(unsafe_link_url?("/books")).to be false
+      expect(unsafe_link_url?("https://example.com")).to be false
+      expect(unsafe_link_url?("tel:+15555550100")).to be false
+      expect(unsafe_link_url?("javascript%3Aalert(1)")).to be false
+      expect(unsafe_link_url?("")).to be false
+    end
+
+    it "accepts non-string URLs" do
+      expect(unsafe_link_url?(URI("https://example.com"))).to be false
+    end
+  end
+
   describe "#escape_xml_name" do
     def escape_xml_name(...)
       described_class.escape_xml_name(...)

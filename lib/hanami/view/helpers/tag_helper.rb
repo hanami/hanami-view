@@ -73,6 +73,9 @@ module Hanami
         #
         # The tag's contents are automatically escaped (unless marked as HTML safe).
         #
+        # URLs with a `javascript:` or `data:` scheme can run script when clicked, so the tag is
+        # returned without an `href` for these. To allow such a URL, mark it as HTML safe.
+        #
         # Uses the {#tag} builder to prepare the tag, so all tag builder options are also used.
         #
         # @overload link_to(content, url, **attributes)
@@ -108,6 +111,13 @@ module Hanami
         #   link_to("/") { "<script>alert('xss')</script>" }
         #   # => <a href="/">&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;</a>
         #
+        # @example Unsafe URLs
+        #   link_to("Click", "javascript:alert('xss')")
+        #   # => <a>Click</a>
+        #
+        #   link_to("Click", raw("javascript:doThing()"))
+        #   # => <a href="javascript:doThing()">Click</a>
+        #
         # @see #tag
         #
         # @api public
@@ -120,7 +130,9 @@ module Hanami
             content = nil
           end
 
-          attributes[:href] = url or raise ArgumentError
+          raise ArgumentError unless url
+
+          attributes[:href] = url unless !url.html_safe? && EscapeHelper.unsafe_link_url?(url)
 
           tag.a(content, **attributes, &block)
         end

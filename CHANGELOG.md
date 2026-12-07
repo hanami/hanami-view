@@ -19,6 +19,8 @@ and this project adheres to [Break Versioning](https://www.taoensso.com/break-ve
 
 ### Security
 
+- `link_to` no longer outputs an `href` for URLs with a `javascript:` or `data:` scheme, so links built from user data cannot run script. Schemes are found the way browsers find them, ignoring case, tabs, newlines and leading control characters. To allow such a URL, mark it as HTML safe. (@timriley in #295)
+
 [Unreleased]: https://github.com/hanami/view/compare/v3.1.0.rc1...HEAD
 
 ## [3.1.0.rc1] - 2026-11-27
