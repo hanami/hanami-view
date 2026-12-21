@@ -8,6 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+[Unreleased]: https://github.com/hanami/hanami-view/compare/v3.1.0...main
+
+## [3.1.0] - 2026-12-21
+
+### Added
+
 - Add `expose!` and `decorate!` to define eager exposures. Eager exposures run before any template renders, along with the exposures they depend on. Use them when an exposure's errors must raise before rendering starts (such as a not-found error), or when an exposure must run even if no template reads it. `expose!` is a shorthand for the new `eager: true` exposure option, which you can also give to `expose`, `decorate` and `private_expose`. (@timriley in #289)
 - Add `Hanami::View::Locals`, which holds a view's locals and resolves them lazily. This is available via `Rendered#locals` as well as `locals` or `_locals` inside templates. It replaces what was previously a plain hash. To access members, it provides `#[]` and `#fetch` (resolve one local), `#key?` and `#keys` (resolve nothing), and `#to_h` (resolves every local). (@timriley in #289, #290)
 - Raise `Hanami::View::CyclicExposureError` when exposures depend on each other in a cycle. Views check for cycles when they are initialized. (@timriley in #289)
@@ -31,10 +47,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Require Tilt 2.6 or later, the first version supporting fixed locals. (@parndt in #290)
 - When Active Support is loaded, `String#html_safe` now uses Active Support's implementation in all apps, including Hanami apps where Active Support is only an indirect dependency of another gem. In these apps, helpers and rendered output now return a mutable `ActiveSupport::SafeBuffer` rather than a frozen `Hanami::View::HTML::SafeString`. A `SafeBuffer` escapes unsafe strings appended to it. Previously, Hanami View's `html_safe` took precedence. (@timriley in #294)
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - Hanami View now works inside Rails apps. Previously its `String#html_safe` replaced Active Support's, which broke Rails and Rails-targeted gems. Hanami View also no longer causes "method redefined" warnings for `Object#html_safe?` and `Numeric#html_safe?` when used with Active Support. (@timriley in #294)
@@ -47,7 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - `link_to` no longer outputs an `href` for URLs with a `javascript:` or `data:` scheme, so links built from user data cannot run script. Schemes are found the way browsers find them, ignoring case, tabs, newlines and leading control characters. To allow such a URL, mark it as HTML safe. (@timriley in #295)
 
-[Unreleased]: https://github.com/hanami/hanami-view/compare/v3.0.0...main
+[3.1.0]: https://github.com/hanami/hanami-view/compare/v3.0.0...v3.1.0
 
 ## [3.1.0.rc1] - 2026-11-27
 
