@@ -17,6 +17,10 @@ module Test
 end
 
 RSpec.configure do |config|
+  # Exclude the isolation specs from the main suite
+  # They should be run via rake spec:isolation as they need separate Ruby processes
+  config.exclude_pattern = "spec/isolation/**/*_spec.rb"
+
   config.after do
     Test.remove_constants
   end

@@ -4,7 +4,8 @@ require "bundler/gem_tasks"
 require "rspec/core/rake_task"
 require "rubocop/rake_task"
 
-# Isolation specs are excluded from this task via `.rspec`, and run via `spec:isolation` instead.
+# Isolation specs are excluded from this task via `exclude_pattern` in spec/spec_helper.rb, and run
+# via `spec:isolation` instead.
 RSpec::Core::RakeTask.new(:spec)
 
 namespace :spec do
